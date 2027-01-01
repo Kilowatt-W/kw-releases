@@ -5,10 +5,6 @@ VMware-Konsolen und VNC-Viewer tippt – für Konsolen ohne Clipboard-Sync (fehl
 VNC ohne Clipboard-Channel, BIOS, Bootloader, Installer). Getippt wird nur, wenn ein
 Ziel-Fenster den Fokus hat.
 
-> **Status: Vorabversion.** Logik (Bereinigung, Zeichensatz-Umsetzung, Tastentabellen) ist per Test
-> abgedeckt, der Praxistest gegen alle VMware-/VNC-Varianten steht noch aus. Darum wird die exe
-> als *Pre-release* veröffentlicht.
-
 ## Download
 
 Die exe liegt unter [Releases](https://github.com/Kilowatt-W/kw-releases/releases), die Tags beginnen mit
@@ -55,5 +51,6 @@ Das Manifest (Common Controls v6, DPI) liegt als vorgebaute `rsrc_windows_*.syso
 ## Release veröffentlichen
 
 Entweder Tag `paste-as-keys-vX.Y.Z` pushen oder unter *Actions → paste-as-keys release → Run workflow* die Version
-eintragen. Der Workflow baut, testet und legt das Release als Pre-release an (Token: Secret `RELEASE_TOKEN`,
-ersatzweise der Standard-`GITHUB_TOKEN`).
+eintragen. Der Workflow baut, testet und legt das Release an (optional als Pre-release; Token: Secret `RELEASE_TOKEN`,
+ersatzweise der Standard-`GITHUB_TOKEN`). Das Release wird nicht als „Latest“ markiert, damit die
+openBOOX-Releases unberührt bleiben.

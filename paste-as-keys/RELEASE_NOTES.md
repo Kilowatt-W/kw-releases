@@ -1,4 +1,4 @@
-## Paste-as-Keys 1.1.0 (Vorabversion)
+## Paste-as-Keys 1.1.0
 
 Tippt die Zwischenablage als Tastenanschläge in VMware-/VNC-Konsolen, sobald dort der Fokus liegt.
 
@@ -8,5 +8,5 @@ Tippt die Zwischenablage als Tastenanschläge in VMware-/VNC-Konsolen, sobald do
 - Hotkey Scroll Lock im Ziel-Fenster, Esc bricht das Tippen ab
 - Optionale `paste-as-keys.ini` (Vorlage anbei)
 
-Hinweise: unsigniert (Virenscanner können anschlagen); Praxistest mit allen VMware-/VNC-Varianten steht aus.
+Hinweis: unsigniert (Virenscanner können anschlagen).
 Prüfsumme: `paste-as-keys.exe.sha256`.

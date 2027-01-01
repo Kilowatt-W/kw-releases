@@ -8,7 +8,7 @@ VMware-Konsolen und VNC-Viewer tippt – für Konsolen ohne Clipboard-Sync (VMwa
 VNC ohne Clipboard-Channel, BIOS/Bootloader/Installer). Getippt wird nur, wenn ein Ziel-Fenster
 den Fokus hat.
 
-## Stand (v1.1, 2026-12-18)
+## Stand (v1.1.0, Release 2027-01-01)
 - Reines Go, **keine externen Abhängigkeiten**, nur `syscall` auf user32/kernel32/gdi32. Eine einzige exe.
 - Läuft **resident** im Hintergrund, Fenster per Hotkey (Standard: Scroll Lock im Ziel-Fenster).
 - Editor-Fenster (Win32, ohne GUI-Bibliothek): Zwischenablage als Klartext, editierbar;
@@ -16,8 +16,8 @@ den Fokus hat.
 - „Tippen"/Strg+Enter → Fenster minimiert → Tool wartet (max. 60 s), bis ein Ziel-Fenster den Fokus hat → tippt. Esc bricht ab.
 - Zweiter Programmstart holt das Fenster der laufenden Instanz nach vorn (Mutex + Event). X-Button minimiert nur, Beenden per Button.
 - Konfiguration optional in `paste-as-keys.ini` neben der exe (Hotkey, delay, layout, encoding, trim, editor, showonstart, match=…).
-- **Wichtig: GUI und Tippen sind nie auf echtem Windows/VMware gelaufen.** Entwickelt per Cross-Compile
-  unter Linux. Getestet ist nur die plattformunabhängige Logik (`go test`). Erster echter Test steht aus.
+- Entwickelt per Cross-Compile unter Linux, `go test` deckt die plattformunabhängige Logik ab. Der Besitzer hat das Tool
+  im Einsatz getestet (Stand 2027-01-01); Details zu einzelnen VMware-/VNC-Varianten sind nicht dokumentiert.
 
 ## Dateien
 | Datei | Inhalt |
@@ -59,7 +59,7 @@ Hinweis: `go vet` meldet 3× „possible misuse of unsafe.Pointer" (Win32-Zeiger
 - **Zweiter Start = Fenster zeigen** (nicht beenden), Beenden nur über Button/Task-Manager.
 
 ## Bekannte Schwächen / Ideen (Backlog)
-1. **Echter Praxistest** mit VMware Workstation, VMRC, VNC-Viewern (RealVNC, TightVNC, TigerVNC), noVNC im Browser; `delay` ggf. anpassen.
+1. Rückmeldungen zu einzelnen Zielen sammeln (VMware Workstation, VMRC, RealVNC/TightVNC/TigerVNC, noVNC); `delay` ggf. anpassen.
 2. Status (wartet / tippt / fertig) ist nur im Taskleisten-Tooltip sichtbar → kleines Overlay oder Tray-Icon mit Menü (Beenden, Fenster zeigen).
 3. Weitere Layouts (CH-DE, UK, FR) – Tabellen in `text.go` sind klein und leicht erweiterbar.
 4. Auswahl (Layout/Zeichensatz) wird nicht persistiert (nur Startwerte aus der ini).
@@ -70,4 +70,4 @@ Hinweis: `go vet` meldet 3× „possible misuse of unsafe.Pointer" (Win32-Zeiger
 ## Entstehung
 Anfrage: „Kleines Copy-and-Paste-Tool, das Text auch in VMware-Konsole/VNC einfügen kann – nur tippen, wenn der Fokus im Konsolenfenster ist."
 Stufen: (1) AutoHotkey-v2-Skript → (2) Go-exe mit Hook + Scroll Lock → (3) v1.1: Editor-Fenster, Klartext-Bereinigung,
-Layout DE/EN, UTF-8/ISO. Entwicklungsumgebung war ein Linux-Container (Cross-Compile), daher Punkt 1 im Backlog.
+Layout DE/EN, UTF-8/ISO. Entwicklungsumgebung war ein Linux-Container (Cross-Compile).

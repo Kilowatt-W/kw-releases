@@ -12,6 +12,10 @@ on:
         description: 'Release anlegen (sonst nur bauen und Artefakt ablegen)'
         type: boolean
         default: true
+      prerelease:
+        description: 'Als Pre-release markieren'
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -55,14 +59,18 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.RELEASE_TOKEN || secrets.GITHUB_TOKEN }}
           INPUT_VERSION: ${{ inputs.version }}
+          INPUT_PRERELEASE: ${{ inputs.prerelease }}
         run: |
           if ("${{ github.ref_type }}" -eq "tag") { $tag = "${{ github.ref_name }}" }
           else { $tag = "paste-as-keys-v$env:INPUT_VERSION" }
           if ($tag -notmatch '^paste-as-keys-v\d+\.\d+\.\d+$') { throw "Ungueltige Version: $tag" }
           $ver = $tag -replace '^paste-as-keys-v', ''
+          $pre = @()
+          if ($env:INPUT_PRERELEASE -eq 'true') { $pre = @('--prerelease') }
           gh release create $tag paste-as-keys.exe paste-as-keys.exe.sha256 paste-as-keys.ini `
             --repo "${{ github.repository }}" `
             --target "${{ github.sha }}" `
             --title "Paste-as-Keys $ver" `
             --notes-file RELEASE_NOTES.md `
-            --prerelease
+            --latest=false `
+            @pre
