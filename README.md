@@ -6,6 +6,7 @@ weiter, er zeigt nur das zuletzt markierte Release, egal von welchem Programm.
 
 | Programm | Was es ist | System | Download |
 | :--- | :--- | :--- | :--- |
+| [BGInfo-Reloaded](#bginfo-reloaded) | Schreibt Systeminfos auf den Desktop-Hintergrund, Ersatz für BGInfo | Windows 10, 11 und Server, 64 Bit | [Versionen `bginfo-reloaded-v…`](https://github.com/Kilowatt-W/kw-releases/releases?q=bginfo-reloaded&expanded=true) |
 | [Desktop Garden](#desktop-garden) | Ordnet die Icons auf dem Desktop in Beeten | Windows 10 und 11, 64 Bit | [Versionen `garden-v…`](https://github.com/Kilowatt-W/kw-releases/releases?q=garden&expanded=true) |
 | [openBOOX](#openboox) | Siehe [Projektseite](https://github.com/Kilowatt-W/openBOOX) | Android | [Versionen `openboox-v…`](https://github.com/Kilowatt-W/kw-releases/releases?q=openboox&expanded=true) |
 | [Paste-as-Keys](#paste-as-keys) | Tippt die Zwischenablage in VMware- und VNC-Konsolen | Windows, 64 Bit | [Versionen `paste-as-keys-v…`](https://github.com/Kilowatt-W/kw-releases/releases?q=paste&expanded=true) |
@@ -13,6 +14,26 @@ weiter, er zeigt nur das zuletzt markierte Release, egal von welchem Programm.
 <!-- Weiteres Programm: eine Zeile in der Tabelle und unten ein eigener Abschnitt nach dem Muster
 der anderen. Jedes Programm bekommt einen eigenen Anfang für seine Tags, etwa `garden-v`. -->
 
+### BGInfo-Reloaded
+
+Eigenständiger, quelloffener Ersatz für Sysinternals BGInfo: schreibt Rechnername, IP, Betriebssystem,
+Laufwerke und beliebige weitere Werte auf den Desktop-Hintergrund, mit grafischem Editor für die
+Konfiguration. Quellcode, Anleitung und Versionshinweise im
+[Projekt](https://github.com/Kilowatt-W/bginfo-reloaded).
+
+Jedes Release bringt drei Dateien mit: `BGInfo-Reloaded.exe` (das Programm), `BGInfo-Reloaded-Editor.exe`
+(der Editor) und `BGInfo-Reloaded.sample.json` (Beispielkonfiguration mit allen Optionen). Die exe sind
+eigenständig, eine .NET-Installation ist nicht nötig. Die Releases entstehen automatisch aus dem
+Release-Lauf des Projekts, ihre Tags beginnen mit `bginfo-reloaded-v`. Die Builds sind nicht signiert,
+SmartScreen fragt deshalb nach.
+
+#### Aktualisieren
+
+Ab Version 2.33.0 holt sich das Programm neue Versionen von hier: von Hand mit
+`BGInfo-Reloaded.exe --update` oder über den Knopf im Editor, automatisch mit `"update": { "auto": true }`
+in der Konfiguration (höchstens alle 20 Stunden). Steht dort ein Update-Ordner (`update.path`), gilt
+stattdessen dieser. Die Prüfsumme jeder Datei zeigt GitHub beim Release an; das Programm vergleicht sie
+beim Herunterladen.
 ### openBOOX
 
 Die signierten Android-APKs liegen unter [Releases](https://github.com/Kilowatt-W/kw-releases/releases). Ihre Tags beginnen mit openboox-v.
