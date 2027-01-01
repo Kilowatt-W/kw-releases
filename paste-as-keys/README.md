@@ -54,4 +54,6 @@ Das Manifest (Common Controls v6, DPI) liegt als vorgebaute `rsrc_windows_*.syso
 
 ## Release veröffentlichen
 
-Tag `paste-as-keys-vX.Y.Z` pushen – der Workflow baut, testet und legt das Release an.
+Entweder Tag `paste-as-keys-vX.Y.Z` pushen oder unter *Actions → paste-as-keys release → Run workflow* die Version
+eintragen. Der Workflow baut, testet und legt das Release als Pre-release an (Token: Secret `RELEASE_TOKEN`,
+ersatzweise der Standard-`GITHUB_TOKEN`).
