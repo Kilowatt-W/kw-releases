@@ -8,6 +8,4 @@ Die signierten Android-APKs liegen unter [Releases](https://github.com/Kilowatt-
 
 ### Paste-as-Keys
 
-Windows-Tool (x64), das die Zwischenablage als Tastenanschläge in VMware- und VNC-Konsolen tippt, wenn dort der Fokus liegt. Die exe liegt unter [Releases](https://github.com/Kilowatt-W/kw-releases/releases). Ihre Tags beginnen mit paste-as-keys-v. Quellcode und Build liegen im Ordner [paste-as-keys](paste-as-keys/).
-
-[Anleitung und Quellcode](paste-as-keys/) · [1.1.0 herunterladen](https://github.com/Kilowatt-W/kw-releases/releases/tag/paste-as-keys-v1.1.0)
+Windows-Tool (x64), das die Zwischenablage als Tastenanschläge in VMware- und VNC-Konsolen tippt, wenn dort der Fokus liegt. Die Pakete (ZIP mit exe, ini und Anleitung, dazu SHA256) liegen unter [Releases](https://github.com/Kilowatt-W/kw-releases/releases). Ihre Tags beginnen mit paste-as-keys-v.
