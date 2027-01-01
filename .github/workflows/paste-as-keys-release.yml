@@ -1,0 +1,56 @@
+name: paste-as-keys release
+
+on:
+  push:
+    tags: ['paste-as-keys-v*']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: pwsh
+        working-directory: paste-as-keys
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: paste-as-keys/go.mod
+
+      - name: Tests
+        run: go test ./...
+
+      - name: Build
+        run: go build -trimpath -ldflags "-H=windowsgui -s -w" -o paste-as-keys.exe .
+
+      - name: Pruefsumme
+        run: |
+          $h = (Get-FileHash paste-as-keys.exe -Algorithm SHA256).Hash.ToLower()
+          "$h  paste-as-keys.exe" | Out-File -Encoding ascii paste-as-keys.exe.sha256
+
+      - name: Build-Artefakt (auch ohne Tag)
+        uses: actions/upload-artifact@v4
+        with:
+          name: paste-as-keys
+          path: |
+            paste-as-keys/paste-as-keys.exe
+            paste-as-keys/paste-as-keys.exe.sha256
+            paste-as-keys/paste-as-keys.ini
+
+      - name: Release anlegen
+        if: startsWith(github.ref, 'refs/tags/paste-as-keys-v')
+        env:
+          GH_TOKEN: ${{ secrets.RELEASE_TOKEN || secrets.GITHUB_TOKEN }}
+        run: |
+          $tag = "${{ github.ref_name }}"
+          $ver = $tag -replace '^paste-as-keys-v', ''
+          gh release create $tag paste-as-keys.exe paste-as-keys.exe.sha256 paste-as-keys.ini `
+            --repo "${{ github.repository }}" `
+            --title "Paste-as-Keys $ver" `
+            --notes-file RELEASE_NOTES.md `
+            --prerelease
