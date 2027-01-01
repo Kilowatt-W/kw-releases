@@ -6,9 +6,9 @@ weiter, er zeigt nur das zuletzt markierte Release, egal von welchem Programm.
 
 | Programm | Was es ist | System | Download |
 | :--- | :--- | :--- | :--- |
-| [Desktop Garden](#desktop-garden) | Ordnet die Icons auf dem Desktop in Beeten | Windows 10 und 11, 64 Bit | [Versionen `garden-v…`](https://github.com/Kilowatt-W/kw-releases/releases?q=garden-v&expanded=true) |
-| [openBOOX](#openboox) | Siehe [Projektseite](https://github.com/Kilowatt-W/openBOOX) | Android | [Versionen `openboox-v…`](https://github.com/Kilowatt-W/kw-releases/releases?q=openboox-v&expanded=true) |
-| [Paste-as-Keys](#paste-as-keys) | Tippt die Zwischenablage in VMware- und VNC-Konsolen | Windows, 64 Bit | [Versionen `paste-as-keys-v…`](https://github.com/Kilowatt-W/kw-releases/releases?q=paste-as-keys-v&expanded=true) |
+| [Desktop Garden](#desktop-garden) | Ordnet die Icons auf dem Desktop in Beeten | Windows 10 und 11, 64 Bit | [Versionen `garden-v…`](https://github.com/Kilowatt-W/kw-releases/releases?q=garden&expanded=true) |
+| [openBOOX](#openboox) | Siehe [Projektseite](https://github.com/Kilowatt-W/openBOOX) | Android | [Versionen `openboox-v…`](https://github.com/Kilowatt-W/kw-releases/releases?q=openboox&expanded=true) |
+| [Paste-as-Keys](#paste-as-keys) | Tippt die Zwischenablage in VMware- und VNC-Konsolen | Windows, 64 Bit | [Versionen `paste-as-keys-v…`](https://github.com/Kilowatt-W/kw-releases/releases?q=paste&expanded=true) |
 
 <!-- Weiteres Programm: eine Zeile in der Tabelle und unten ein eigener Abschnitt nach dem Muster
 der anderen. Jedes Programm bekommt einen eigenen Anfang für seine Tags, etwa `garden-v`. -->
@@ -34,7 +34,7 @@ die WebView2-Laufzeit von Microsoft Edge, die Windows 11 schon mitbringt.
 
 #### Installieren
 
-1. Bei den [Versionen von Desktop Garden](https://github.com/Kilowatt-W/kw-releases/releases?q=garden-v&expanded=true)
+1. Bei den [Versionen von Desktop Garden](https://github.com/Kilowatt-W/kw-releases/releases?q=garden&expanded=true)
    das ZIP `desktop-garden-v<Version>-x64-portable.zip` herunterladen.
 2. Ganz in einen leeren, beschreibbaren Ordner entpacken, nicht unter `C:\Program Files`.
 3. `desktop-garden.exe` starten. Der Build ist nicht signiert, SmartScreen fragt deshalb nach.
