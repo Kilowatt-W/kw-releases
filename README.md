@@ -7,6 +7,7 @@ weiter, er zeigt nur das zuletzt markierte Release, egal von welchem Programm.
 | Programm | Was es ist | System | Download |
 | :--- | :--- | :--- | :--- |
 | [Desktop Garden](#desktop-garden) | Ordnet die Icons auf dem Desktop in Beeten | Windows 10 und 11, 64 Bit | [Versionen `garden-v…`](https://github.com/Kilowatt-W/kw-releases/releases?q=garden-v&expanded=true) |
+| [openBOOX](#openboox) | Siehe [Projektseite](https://github.com/Kilowatt-W/openBOOX) | Android | [Versionen `openboox-v…`](https://github.com/Kilowatt-W/kw-releases/releases?q=openboox-v&expanded=true) |
 
 <!-- Weiteres Programm: eine Zeile in der Tabelle und unten ein eigener Abschnitt nach dem Muster
 von Desktop Garden. Jedes Programm bekommt einen eigenen Anfang für seine Tags, etwa `garden-v`. -->
@@ -53,6 +54,12 @@ Get-FileHash .\desktop-garden-v<Version>-x64-portable.zip -Algorithm SHA256
 
 Apache License 2.0. Lizenztext, Hinweise und die Lizenzen der verwendeten Bibliotheken liegen im ZIP
 (`LICENSE`, `NOTICE`, `THIRD-PARTY-LICENSES.txt`).
+
+## openBOOX
+
+Die signierten Android-APKs liegen unter [Releases](https://github.com/Kilowatt-W/kw-releases/releases). Ihre Tags beginnen mit openboox-v.
+
+[Projekt und Einrichtung](https://github.com/Kilowatt-W/openBOOX) · [Bestätigte 0.2.21 herunterladen](https://github.com/Kilowatt-W/kw-releases/releases/tag/openboox-v0.2.21)
 
 ---
 
