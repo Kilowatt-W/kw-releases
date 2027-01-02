@@ -64,6 +64,11 @@ Die Version ist portabel: Einstellungen und Protokolle liegen neben dem Programm
 `Logs`, je PC in einem eigenen Unterordner. Beim Beenden über das Tray-Symbol erscheinen die
 normalen Desktop-Icons wieder.
 
+#### Plugins
+
+Wie du die 13 Plugins hinzufügst und was sie können, steht mit Bildern in der
+[Anleitung für die Plugins](desktop-garden/PLUGINS.md).
+
 #### Aktualisieren
 
 Ab Version 0.7.0 fragt das Programm einmal am Tag hier nach einer neuen Version und meldet sich,
